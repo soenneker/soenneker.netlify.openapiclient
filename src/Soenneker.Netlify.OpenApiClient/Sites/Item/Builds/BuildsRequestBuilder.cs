@@ -22,7 +22,7 @@ namespace Soenneker.Netlify.OpenApiClient.Sites.Item.Builds
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BuildsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sites/{siteId}/builds{?branch*,clear_cache*,commit_sha*,draft*,image*,page*,per_page*,review_id*,template_id*,title*}", pathParameters)
+        public BuildsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sites/{siteId}/builds{?branch*,clear_cache*,commit_sha*,draft*,image*,page*,per_page*,review_id*,sha*,template_id*,title*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Netlify.OpenApiClient.Sites.Item.Builds
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BuildsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sites/{siteId}/builds{?branch*,clear_cache*,commit_sha*,draft*,image*,page*,per_page*,review_id*,template_id*,title*}", rawUrl)
+        public BuildsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sites/{siteId}/builds{?branch*,clear_cache*,commit_sha*,draft*,image*,page*,per_page*,review_id*,sha*,template_id*,title*}", rawUrl)
         {
         }
         /// <summary>
@@ -146,6 +146,16 @@ namespace Soenneker.Netlify.OpenApiClient.Sites.Item.Builds
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
             #pragma warning restore CS1591
+            /// <summary>Filter builds by commit SHA (full SHA only; abbreviated SHAs not supported)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("sha")]
+            public string? Sha { get; set; }
+#nullable restore
+#else
+            [QueryParameter("sha")]
+            public string Sha { get; set; }
+#endif
         }
         /// <summary>
         /// Runs a build for a site. The build will be scheduled to run at the first opportunity, but it might not start immediately if insufficient account build capacity is available.Files for build can be uploaded as a zipped site using one of these methods:1. Set Content-Type to &apos;application/zip&apos; and send the zip file as the raw request body2. Set Content-Type to &apos;multipart/form-data&apos; and include the zip file in the &apos;zip&apos; field

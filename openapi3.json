@@ -9992,6 +9992,10 @@
                   }
                 },
                 "description": "How many instances of the server run."
+              },
+              "sticky_sessions": {
+                "type": "boolean",
+                "description": "Whether we send a client's requests back to the instance of the server\nthat served them last, if it's available. Defaults to false when absent.\n"
               }
             },
             "description": "The deploy's Netlify Server. A deploy has at most one. The response's\nrequired_server says whether it still needs to be uploaded.\n"

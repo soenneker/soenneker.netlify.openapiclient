@@ -32,6 +32,8 @@ namespace Soenneker.Netlify.OpenApiClient.Models
             else if (parseNode.GetChildNode("scale") is { } nullNodeScale && nullNodeScale.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Scale = null;
             if (parseNode.GetChildNode("sha") is null) { _explicitNullValueSha = default!; _explicitNullProperties?.Remove("sha"); }
             else if (parseNode.GetChildNode("sha") is { } nullNodeSha && nullNodeSha.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sha = null;
+            if (parseNode.GetChildNode("sticky_sessions") is null) { _explicitNullValueStickySessions = default!; _explicitNullProperties?.Remove("sticky_sessions"); }
+            else if (parseNode.GetChildNode("sticky_sessions") is { } nullNodeStickySessions && nullNodeStickySessions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StickySessions = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -99,6 +101,9 @@ namespace Soenneker.Netlify.OpenApiClient.Models
         public string Sha { get => _explicitNullValueSha; set { _explicitNullValueSha = value; AdditionalData?.Remove("sha"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sha"); else _explicitNullProperties?.Remove("sha"); } }
         private string _explicitNullValueSha = default!;
 #endif
+        /// <summary>Whether we send a client&apos;s requests back to the instance of the serverthat served them last, if it&apos;s available. Defaults to false when absent.</summary>
+        public bool? StickySessions { get => _explicitNullValueStickySessions; set { _explicitNullValueStickySessions = value; AdditionalData?.Remove("sticky_sessions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sticky_sessions"); else _explicitNullProperties?.Remove("sticky_sessions"); } }
+        private bool? _explicitNullValueStickySessions = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Netlify.OpenApiClient.Models.DeployFilesServer"/> and sets the default values.
         /// </summary>
@@ -122,7 +127,7 @@ namespace Soenneker.Netlify.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "excluded_routes", n => { ExcludedRoutes = n.GetCollectionOfObjectValues<global::Soenneker.Netlify.OpenApiClient.Models.ExcludedFunctionRoute>(global::Soenneker.Netlify.OpenApiClient.Models.ExcludedFunctionRoute.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "instance_size", n => { var parsed = n.GetEnumValue<global::Soenneker.Netlify.OpenApiClient.Models.DeployFilesServerInstanceSize>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueInstanceSize = default; _explicitNullProperties?.Remove("instance_size"); AdditionalData["instance_size"] = unknown; } else { InstanceSize = parsed; AdditionalData.Remove("instance_size"); } } },
@@ -131,6 +136,7 @@ namespace Soenneker.Netlify.OpenApiClient.Models
                 { "runtime_version", n => { RuntimeVersion = n.GetStringValue(); } },
                 { "scale", n => { Scale = n.GetObjectValue<global::Soenneker.Netlify.OpenApiClient.Models.DeployFilesServerScale>(global::Soenneker.Netlify.OpenApiClient.Models.DeployFilesServerScale.CreateFromDiscriminatorValue); } },
                 { "sha", n => { Sha = n.GetStringValue(); } },
+                { "sticky_sessions", n => { StickySessions = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -147,6 +153,7 @@ namespace Soenneker.Netlify.OpenApiClient.Models
             writer.WriteStringValue("runtime_version", RuntimeVersion);
             writer.WriteObjectValue<global::Soenneker.Netlify.OpenApiClient.Models.DeployFilesServerScale>("scale", Scale);
             writer.WriteStringValue("sha", Sha);
+            writer.WriteBoolValue("sticky_sessions", StickySessions);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

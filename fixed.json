@@ -11531,6 +11531,10 @@
           },
           "scale": {
             "$ref": "#/components/schemas/DeployFilesServerScale"
+          },
+          "sticky_sessions": {
+            "type": "boolean",
+            "description": "Whether we send a client\u0027s requests back to the instance of the server\nthat served them last, if it\u0027s available. Defaults to false when absent.\n"
           }
         },
         "description": "The deploy\u0027s Netlify Server. A deploy has at most one. The response\u0027s\nrequired_server says whether it still needs to be uploaded.\n"

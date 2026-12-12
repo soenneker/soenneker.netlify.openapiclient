@@ -1,6 +1,6 @@
 swagger: '2.0'
 info:
-  version: 3.0.0
+  version: 3.1.1
   title: Netlify's API documentation
   description: >-
     Netlify is a hosting service for the programmable web. It understands your
@@ -5580,6 +5580,11 @@ definitions:
             description: |
               The runtime version the server was built for, such as `nodejs24.x`. A
               default version is used when absent.
+          generator:
+            type: string
+            description: |
+              The tool that generated the server, such as a framework adapter and its
+              version.
           scale:
             type: object
             description: How many instances of the server run.

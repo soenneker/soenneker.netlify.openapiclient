@@ -20,6 +20,8 @@ namespace Soenneker.Netlify.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("excluded_routes") is null) { _explicitNullValueExcludedRoutes = default!; _explicitNullProperties?.Remove("excluded_routes"); }
             else if (parseNode.GetChildNode("excluded_routes") is { } nullNodeExcludedRoutes && nullNodeExcludedRoutes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExcludedRoutes = null;
+            if (parseNode.GetChildNode("generator") is null) { _explicitNullValueGenerator = default!; _explicitNullProperties?.Remove("generator"); }
+            else if (parseNode.GetChildNode("generator") is { } nullNodeGenerator && nullNodeGenerator.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Generator = null;
             if (parseNode.GetChildNode("instance_size") is null) { _explicitNullValueInstanceSize = default!; _explicitNullProperties?.Remove("instance_size"); }
             else if (parseNode.GetChildNode("instance_size") is { } nullNodeInstanceSize && nullNodeInstanceSize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InstanceSize = null;
             if (parseNode.GetChildNode("region") is null) { _explicitNullValueRegion = default!; _explicitNullProperties?.Remove("region"); }
@@ -47,6 +49,16 @@ namespace Soenneker.Netlify.OpenApiClient.Models
 #else
         public List<global::Soenneker.Netlify.OpenApiClient.Models.ExcludedFunctionRoute> ExcludedRoutes { get => _explicitNullValueExcludedRoutes; set { _explicitNullValueExcludedRoutes = value; AdditionalData?.Remove("excluded_routes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("excluded_routes"); else _explicitNullProperties?.Remove("excluded_routes"); } }
         private List<global::Soenneker.Netlify.OpenApiClient.Models.ExcludedFunctionRoute> _explicitNullValueExcludedRoutes = default!;
+#endif
+        /// <summary>The tool that generated the server, such as a framework adapter and itsversion.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Generator { get => _explicitNullValueGenerator; set { _explicitNullValueGenerator = value; AdditionalData?.Remove("generator"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("generator"); else _explicitNullProperties?.Remove("generator"); } }
+        private string? _explicitNullValueGenerator = default!;
+#nullable restore
+#else
+        public string Generator { get => _explicitNullValueGenerator; set { _explicitNullValueGenerator = value; AdditionalData?.Remove("generator"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("generator"); else _explicitNullProperties?.Remove("generator"); } }
+        private string _explicitNullValueGenerator = default!;
 #endif
         /// <summary>The size of the instances the server runs on. A default size is used whenabsent.</summary>
         public global::Soenneker.Netlify.OpenApiClient.Models.DeployFilesServerInstanceSize? InstanceSize { get => _explicitNullValueInstanceSize; set { _explicitNullValueInstanceSize = value; AdditionalData?.Remove("instance_size"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("instance_size"); else _explicitNullProperties?.Remove("instance_size"); } }
@@ -127,9 +139,10 @@ namespace Soenneker.Netlify.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "excluded_routes", n => { ExcludedRoutes = n.GetCollectionOfObjectValues<global::Soenneker.Netlify.OpenApiClient.Models.ExcludedFunctionRoute>(global::Soenneker.Netlify.OpenApiClient.Models.ExcludedFunctionRoute.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "generator", n => { Generator = n.GetStringValue(); } },
                 { "instance_size", n => { var parsed = n.GetEnumValue<global::Soenneker.Netlify.OpenApiClient.Models.DeployFilesServerInstanceSize>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueInstanceSize = default; _explicitNullProperties?.Remove("instance_size"); AdditionalData["instance_size"] = unknown; } else { InstanceSize = parsed; AdditionalData.Remove("instance_size"); } } },
                 { "region", n => { Region = n.GetStringValue(); } },
                 { "routes", n => { Routes = n.GetCollectionOfObjectValues<global::Soenneker.Netlify.OpenApiClient.Models.FunctionRoute>(global::Soenneker.Netlify.OpenApiClient.Models.FunctionRoute.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -147,6 +160,7 @@ namespace Soenneker.Netlify.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Netlify.OpenApiClient.Models.ExcludedFunctionRoute>("excluded_routes", ExcludedRoutes);
+            writer.WriteStringValue("generator", Generator);
             writer.WriteEnumValue<global::Soenneker.Netlify.OpenApiClient.Models.DeployFilesServerInstanceSize>("instance_size", InstanceSize);
             writer.WriteStringValue("region", Region);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Netlify.OpenApiClient.Models.FunctionRoute>("routes", Routes);

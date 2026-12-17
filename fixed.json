@@ -4,7 +4,7 @@
     "title": "Netlify\u0027s API documentation",
     "description": "Netlify is a hosting service for the programmable web. It understands your documents and provides an API to handle atomic deploys of websites, manage form submissions, inject JavaScript snippets, and much more. This is a REST-style API that uses JSON for serialization and OAuth 2 for authentication.\n\nThis document is an OpenAPI reference for the Netlify API that you can explore. For more detailed instructions for common uses, please visit the [online documentation](https://www.netlify.com/docs/api/). Visit our Community forum to join the conversation about [understanding and using Netlify\u0027s API](https://community.netlify.com/t/common-issue-understanding-and-using-netlifys-api/160).\n\nAdditionally, we have two API clients for your convenience:\n- [Go Client](https://github.com/netlify/open-api#go-client)\n- [JS Client](https://github.com/netlify/build/tree/main/packages/js-client)",
     "termsOfService": "https://www.netlify.com/legal/terms-of-use/",
-    "version": "3.1.1",
+    "version": "3.2.0",
     "x-logo": {
       "url": "netlify-logo.svg",
       "href": "https://www.netlify.com/docs/",
@@ -1297,6 +1297,7 @@
           "file"
         ],
         "summary": "Get a site file by path",
+        "description": "Returns the details of a file in the published deploy. With \u0060raw\u0060 set to \u0060true\u0060, returns the file\u0027s contents instead, with the file\u0027s MIME type.",
         "operationId": "GetSiteFileByPathName",
         "parameters": [
           {
@@ -1313,6 +1314,13 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "raw",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -2965,7 +2973,89 @@
         }
       }
     },
+    "/deploys/{deployId}/files": {
+      "get": {
+        "tags": [
+          "file"
+        ],
+        "summary": "List a deploy\u0027s files",
+        "operationId": "ListDeployFiles",
+        "parameters": [
+          {
+            "name": "deployId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDeployFiles200ResponseSchema"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      }
+    },
     "/deploys/{deployId}/files/{path}": {
+      "get": {
+        "tags": [
+          "file"
+        ],
+        "summary": "Get a deploy file by path",
+        "description": "Returns the file\u0027s details. With \u0060raw\u0060 set to \u0060true\u0060, returns the file\u0027s contents instead, with the file\u0027s MIME type.",
+        "operationId": "GetDeployFileByPathName",
+        "parameters": [
+          {
+            "name": "deployId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "raw",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/File"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/error"
+          }
+        }
+      },
       "put": {
         "tags": [
           "file"
@@ -11937,6 +12027,12 @@
           "$ref": "#/components/schemas/DnsZone"
         }
       },
+      "ListDeployFiles200ResponseSchema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/File"
+        }
+      },
       "UploadDeployFileOctetStreamRequestRequestBody": {
         "type": "string",
         "format": "binary"
@@ -13960,6 +14056,12 @@
       "type": "array",
       "items": {
         "$ref": "#/components/schemas/DnsZone"
+      }
+    },
+    "ListDeployFiles200Response": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/File"
       }
     },
     "UploadDeployFileOctetStreamRequest": {

@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "7ABB264C08583C2383F669AD131A878CD865937773796E91144ED9543100605121BEA8811A831DBC6C6B9F26B8A5B13087174F4DB302081785E966DC74D6EDBC",
+  "descriptionHash": "FE351C4D8824747C5F3E685ED8019894E99F0B91D387755C53FB2DD30D5CED5D8C7404317E8C0D5A76D890CA098D89FFDC1E459AC64ABF73B4FA750435C85EF7",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "NetlifyOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Netlify.OpenApiClient",
